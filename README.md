@@ -5,7 +5,9 @@
 [![Docs](https://github.com/northlift/infrastructure-lab/actions/workflows/publish_docs.yml/badge.svg)](https://northlift.github.io/infrastructure-lab/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/northlift/infrastructure-lab/blob/main/LICENSE)
 
-This repository serves as a project to showcase modern infrastructure provisioning, security hardening, and cloud-native deployments. It is designed to be fully reproducible, secure by default, and treated as Infrastructure as Code (IaC).
+This repository is an architectural reference and lab project for infrastructure provisioning and cloud-native deployments. It is designed to be reproducible and treated as Infrastructure as Code (IaC), but it is not a production-hardened baseline.
+
+> **Scope note:** This is an earlier lab iteration. Before reusing it, review and replace default credentials and privileged access paths, and validate rollback and recovery behavior in your own environment. Do not treat it as a production security baseline.
 
 > **Full documentation:** [northlift.github.io/infrastructure-lab](https://northlift.github.io/infrastructure-lab/)
 
