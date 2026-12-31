@@ -75,6 +75,12 @@ jobs:
             --label "org.opencontainers.image.created=${COMMITTED_AT}" \
             -t "${IMAGE_TAG}" .
 
+      # Ensure the runtime image excludes development and documentation dependencies
+      - name: Verify runtime image excludes dev dependencies
+        run: |
+          IMAGE_TAG="${{ steps.build_image.outputs.image_tag }}"
+          docker run --rm --entrypoint python "${IMAGE_TAG}" -c "import importlib.util, sys; dev = ['black', 'httpx2', 'pymdown_extensions', 'mkdocs', 'pytest']; present = [m for m in dev if importlib.util.find_spec(m)]; print('Unexpected dev dependencies in runtime image:', present) if present else print('Runtime image excludes development dependencies'); sys.exit(1 if present else 0)"
+
       # Scan the image for vulnerabilities
       - name: Run Trivy Vulnerability Scanner
         uses: aquasecurity/trivy-action@v0.35.0

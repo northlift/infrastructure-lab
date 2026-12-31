@@ -1,8 +1,8 @@
 FROM python:3.12-slim AS builder
 
 
-# Bring  uv CLI into the image
-COPY --from=ghcr.io/astral-sh/uv:0.4.24 /uv /uvx /bin/
+# Bring uv CLI into the image
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ ENV UV_COMPILE_BYTECODE=1 \
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies
-RUN uv sync --frozen --no-install-project
+RUN uv sync --frozen --no-dev --no-install-project
 
 FROM python:3.12-slim AS runner
 
